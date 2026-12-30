@@ -3,938 +3,1080 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2026 109 WRAPPED</title>
+  <meta name="theme-color" content="#141414" />
+  <title>CLASSFLIX — 우리들의 109</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Pretendard:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --red: #e63946;
-      --yellow: #ffb703;
-      --navy: #1d3557;
-      --cream: #fdf6ec;
-      --card: #ffffff;
-      --text: #1d2432;
-      --muted: #5c677d;
-      --border: #efe4d4;
+      --bg: #141414;
+      --bg-elevated: #1c1c1c;
+      --surface: #222222;
+      --red: #e50914;
+      --red-dark: #b20710;
+      --text: #ffffff;
+      --muted: #b3b3b3;
+      --green: #46d369;
+      --border: rgba(255, 255, 255, 0.14);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
-      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--cream);
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
       overflow-x: hidden;
-    }
-
-    #confetti-canvas {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 999;
     }
 
     /* 상단 네비게이션 바 */
     .navbar {
-      position: sticky;
+      position: fixed;
       top: 0;
+      left: 0;
+      right: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-inner {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0.85rem 1.25rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      padding: 16px 5%;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0) 100%);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .navbar.scrolled {
+      background: rgba(20, 20, 20, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      min-width: 0;
     }
 
     .logo {
-      font-family: 'Black Han Sans', sans-serif;
-      font-size: 1.35rem;
-      color: var(--navy);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      white-space: nowrap;
-    }
-
-    .logo span {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 32px;
+      letter-spacing: 2px;
       color: var(--red);
+      text-decoration: none;
+      line-height: 1;
+      text-shadow: 0 2px 12px rgba(229, 9, 20, 0.35);
+      flex-shrink: 0;
     }
 
     .nav-links {
       display: flex;
-      gap: 0.35rem;
-      flex-wrap: wrap;
-      justify-content: flex-end;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+      font-size: 14px;
+      color: #e5e5e5;
+      white-space: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
     }
 
-    .nav-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-weight: 700;
-      font-size: 0.92rem;
-      padding: 0.48rem 0.9rem;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .nav-btn:hover {
-      background: var(--cream);
-      color: var(--navy);
-    }
-
-    .nav-btn.active {
-      background: var(--navy);
-      color: #fff;
-    }
-
-    /* 페이지 전환 */
-    .page {
+    .nav-links::-webkit-scrollbar {
       display: none;
-      animation: fadeIn 0.28s ease;
     }
 
-    .page.active {
-      display: block;
+    .nav-links a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s;
+      font-weight: 500;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .container {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 2.5rem 1.25rem 4.5rem;
-    }
-
-    /* 히어로 */
-    .hero {
-      background: linear-gradient(135deg, var(--navy) 0%, #2a4d7d 55%, var(--red) 100%);
-      color: #fff;
-      border-radius: 26px;
-      padding: 3.5rem 2rem;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 2rem;
-      align-items: center;
-      box-shadow: 0 18px 40px rgba(29, 53, 87, 0.18);
-      margin-bottom: 2.8rem;
-    }
-
-    .badge {
-      display: inline-block;
-      background: var(--yellow);
-      color: var(--navy);
-      font-weight: 800;
-      font-size: 0.82rem;
-      padding: 0.35rem 0.95rem;
-      border-radius: 999px;
-      margin-bottom: 1rem;
-    }
-
-    .hero h1 {
-      font-family: 'Black Han Sans', sans-serif;
-      font-size: clamp(2.6rem, 6vw, 4.3rem);
-      line-height: 1.05;
-      margin-bottom: 1rem;
-    }
-
-    .hero p {
-      font-size: 1.06rem;
-      opacity: 0.94;
-      margin-bottom: 1.6rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-
-    .btn-primary {
-      background: var(--yellow);
-      color: var(--navy);
-      border: none;
-      padding: 0.85rem 1.5rem;
-      font-size: 0.96rem;
-      font-weight: 800;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: transform 0.18s ease;
-    }
-
-    .btn-primary:hover { transform: translateY(-2px); }
-
-    .btn-ghost {
-      background: rgba(255,255,255,0.16);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.4);
-      padding: 0.85rem 1.4rem;
-      font-size: 0.96rem;
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #ffffff;
       font-weight: 700;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: background 0.18s ease;
     }
 
-    .btn-ghost:hover { background: rgba(255,255,255,0.28); }
-
-    /* 히어로 대표 사진 칸 */
-    .hero-photo {
-      background: rgba(255,255,255,0.12);
-      border: 2px dashed rgba(255,255,255,0.45);
-      border-radius: 20px;
-      aspect-ratio: 4 / 3;
-      overflow: hidden;
-      position: relative;
+    .nav-right {
       display: flex;
       align-items: center;
-      justify-content: center;
-      text-align: center;
-      cursor: pointer;
+      gap: 12px;
+      flex-shrink: 0;
     }
 
-    .hero-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+    .profile-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 5px 10px 5px 5px;
+      border-radius: 6px;
     }
 
-    .photo-placeholder {
-      padding: 1.5rem;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .hero-photo .photo-placeholder {
-      color: rgba(255,255,255,0.92);
-    }
-
-    .photo-placeholder .icon {
-      font-size: 2.2rem;
-      margin-bottom: 0.4rem;
-      display: block;
-    }
-
-    .sec-title {
-      font-family: 'Black Han Sans', sans-serif;
-      font-size: 2rem;
-      color: var(--navy);
-      margin-bottom: 0.35rem;
-    }
-
-    .sec-sub {
-      color: var(--muted);
-      margin-bottom: 1.5rem;
-      font-size: 0.98rem;
-    }
-
-    /* 홈 성격 플립카드 */
-    .grid-cards {
+    .profile-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, var(--red), #ff6b4a);
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1.15rem;
+      place-items: center;
+      font-size: 10px;
+      font-weight: 900;
     }
 
-    .flip-card { perspective: 1000px; height: 195px; cursor: pointer; }
-
-    .flip-inner {
+    /* 메인 포스터(히어로) 영역 */
+    .hero {
       position: relative;
-      width: 100%;
-      height: 100%;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-      transform-style: preserve-3d;
+      min-height: 86vh;
+      display: flex;
+      align-items: flex-end;
+      padding: 120px 5% 84px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 74% 30%, rgba(229, 9, 20, 0.28), transparent 44%),
+        radial-gradient(circle at 20% 20%, rgba(255, 193, 7, 0.12), transparent 40%),
+        linear-gradient(135deg, #0b0b0b 0%, #1d1516 55%, #141414 100%);
     }
 
-    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
-
-    .flip-front, .flip-back {
+    .hero-bg-img {
       position: absolute;
       inset: 0;
-      backface-visibility: hidden;
-      border-radius: 18px;
-      padding: 1.4rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      box-shadow: 0 10px 24px rgba(29, 53, 87, 0.08);
-    }
-
-    .flip-front { background: var(--card); border: 2px solid var(--border); }
-    .flip-front .emoji { font-size: 2.3rem; margin-bottom: 0.45rem; }
-    .flip-front h3 { font-size: 1.12rem; color: var(--navy); margin-bottom: 0.25rem; }
-    .flip-front span { font-size: 0.8rem; color: var(--red); font-weight: 700; }
-
-    .flip-back {
-      background: var(--navy);
-      color: #fff;
-      transform: rotateY(180deg);
-      font-size: 0.92rem;
-    }
-
-    /* 타임라인 */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.55rem;
-      margin-bottom: 1.4rem;
-    }
-
-    .filter-btn {
-      border: 2px solid var(--navy);
-      background: transparent;
-      color: var(--navy);
-      font-weight: 700;
-      padding: 0.45rem 1.05rem;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    .filter-btn.active, .filter-btn:hover {
-      background: var(--navy);
-      color: #fff;
-    }
-
-    .timeline { display: grid; gap: 1rem; }
-
-    .t-item {
-      background: var(--card);
-      border-left: 6px solid var(--red);
-      border-radius: 16px;
-      padding: 1.25rem 1.4rem;
-      box-shadow: 0 8px 20px rgba(29, 53, 87, 0.06);
-      display: grid;
-      grid-template-columns: 1fr 160px;
-      gap: 1.2rem;
-      align-items: center;
-    }
-
-    .t-item.summer { border-left-color: var(--yellow); }
-    .t-item.fall { border-left-color: #f4a261; }
-    .t-item.winter { border-left-color: #457b9d; }
-
-    .t-tag { font-size: 0.78rem; font-weight: 800; color: var(--red); margin-bottom: 0.25rem; }
-    .t-item h3 { font-size: 1.15rem; color: var(--navy); margin-bottom: 0.35rem; }
-    .t-item p { color: var(--muted); font-size: 0.94rem; }
-
-    .t-thumb {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      border-radius: 12px;
-      background: var(--cream);
-      border: 2px dashed var(--border);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.8rem;
-      color: var(--muted);
-      text-align: center;
-      cursor: pointer;
-    }
-
-    .t-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-    /* 포토 갤러리 */
-    .gallery-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1rem 1.2rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .gallery-toolbar p { font-size: 0.9rem; color: var(--muted); }
-
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 1.2rem;
-    }
-
-    .photo-card {
-      background: var(--card);
-      border: 2px solid var(--border);
-      border-radius: 18px;
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .photo-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 26px rgba(29, 53, 87, 0.12);
-    }
-
-    .photo-frame {
-      aspect-ratio: 4 / 3;
-      background: #f8f1e6;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      overflow: hidden;
-    }
-
-    .photo-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
+      object-position: center;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      z-index: 0;
     }
 
-    .photo-meta {
-      padding: 0.95rem 1.1rem;
+    .hero-bg-img.loaded {
+      opacity: 0.72;
     }
 
-    .photo-meta h4 {
-      color: var(--navy);
-      font-size: 1rem;
-      margin-bottom: 0.2rem;
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(20, 20, 20, 0.94) 0%, rgba(20, 20, 20, 0.72) 45%, rgba(20, 20, 20, 0.18) 100%),
+        linear-gradient(180deg, rgba(20, 20, 20, 0.35) 0%, rgba(20, 20, 20, 0) 40%, #141414 100%);
+      z-index: 1;
     }
 
-    .photo-meta span {
-      color: var(--muted);
-      font-size: 0.84rem;
+    /* 메인 사진 미업로드 시 안내 슬롯 */
+    .hero-slot-badge {
+      position: absolute;
+      right: 5%;
+      top: 96px;
+      z-index: 2;
+      padding: 10px 14px;
+      border: 1px dashed rgba(255, 255, 255, 0.35);
+      background: rgba(0, 0, 0, 0.52);
+      border-radius: 8px;
+      font-size: 12px;
+      color: #ddd;
+      backdrop-filter: blur(4px);
     }
 
-    /* 어워드 */
-    .award-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.1rem;
-    }
-
-    .award-card {
-      background: var(--card);
-      border: 2px solid var(--border);
-      border-radius: 18px;
-      padding: 1.4rem;
-      cursor: pointer;
-      transition: transform 0.18s ease, border-color 0.18s ease;
-    }
-
-    .award-card:hover { transform: translateY(-4px); border-color: var(--yellow); }
-    .award-icon { font-size: 2rem; margin-bottom: 0.4rem; }
-    .award-card h3 { color: var(--navy); font-size: 1.1rem; margin-bottom: 0.35rem; }
-    .award-card p { color: var(--muted); font-size: 0.9rem; }
-
-    /* 어록 */
-    .quote-box {
-      background: var(--navy);
+    .hero-slot-badge strong {
       color: #fff;
-      border-radius: 24px;
-      padding: 3.2rem 1.8rem;
-      text-align: center;
-      box-shadow: 0 14px 32px rgba(29, 53, 87, 0.22);
     }
 
-    .quote-text {
-      font-size: clamp(1.3rem, 3vw, 1.8rem);
-      font-weight: 800;
-      color: var(--yellow);
-      min-height: 4rem;
+    .hero-bg-img.loaded + .hero-slot-badge {
+      display: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+    }
+
+    .series-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: #e5e5e5;
+    }
+
+    .n-badge {
+      display: inline-grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 3px;
+      background: var(--red);
+      color: #fff;
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 20px;
+      letter-spacing: 0;
+      line-height: 1;
+    }
+
+    .hero-title {
+      font-size: clamp(44px, 7.5vw, 76px);
+      font-weight: 900;
+      letter-spacing: -1.5px;
+      line-height: 1.05;
+      margin-bottom: 6px;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.6);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(16px, 2.2vw, 22px);
+      font-weight: 700;
+      color: #ffdd66;
+      letter-spacing: 0.4px;
+      margin-bottom: 18px;
+    }
+
+    .meta-row {
       display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 12px;
+      font-size: 14px;
+      color: #e5e5e5;
+      margin-bottom: 12px;
+    }
+
+    .meta-match {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .meta-age {
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .meta-divider {
+      color: #666;
+    }
+
+    .hero-copy {
+      font-size: clamp(15px, 2vw, 19px);
+      font-weight: 500;
+      color: #f3f3f3;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+    }
+
+    .series-feature {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .series-feature strong {
+      color: #ffffff;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 1.6rem;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 6px;
+      border: none;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.16s ease, opacity 0.2s ease, background 0.2s ease;
     }
 
-    /* 모달 & 라이트박스 */
-    .modal-bg {
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-play {
+      background: #ffffff;
+      color: #111111;
+    }
+
+    .btn-play:hover {
+      background: #e6e6e6;
+    }
+
+    .btn-secondary {
+      background: rgba(109, 109, 110, 0.68);
+      color: #ffffff;
+      backdrop-filter: blur(4px);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(109, 109, 110, 0.9);
+    }
+
+    .btn-secondary.saved {
+      background: var(--red);
+    }
+
+    /* 공통 섹션 */
+    .section {
+      padding: 28px 5% 40px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: clamp(20px, 2.8vw, 26px);
+      font-weight: 800;
+      letter-spacing: -0.4px;
+    }
+
+    .section-note {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* 에피소드 카드 그리드 */
+    .episodes-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .ep-card {
+      background: var(--bg-elevated);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .ep-card:hover {
+      transform: translateY(-6px) scale(1.01);
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    .thumb-wrap {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background:
+        radial-gradient(circle at 80% 25%, rgba(229, 9, 20, 0.35), transparent 55%),
+        linear-gradient(135deg, #2b2022 0%, #161618 100%);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+
+    .thumb-wrap img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.3s ease, transform 0.35s ease;
+      z-index: 2;
+    }
+
+    .thumb-wrap img.loaded {
+      opacity: 1;
+    }
+
+    .ep-card:hover .thumb-wrap img.loaded {
+      transform: scale(1.06);
+    }
+
+    .thumb-placeholder {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 12px;
+      color: #d6d6d6;
+      font-size: 12px;
+      line-height: 1.45;
+      border: 1px dashed rgba(255, 255, 255, 0.28);
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.28);
+    }
+
+    .thumb-placeholder strong {
+      display: block;
+      color: #fff;
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+
+    .ep-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 3;
+      background: rgba(0, 0, 0, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .ep-body {
+      padding: 14px 14px 16px;
+    }
+
+    .ep-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+
+    .ep-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* 출연진 / 명예의 전당 */
+    .cast-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .cast-card {
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr);
+      gap: 16px;
+      align-items: center;
+      padding: 16px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #202020 0%, #181818 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .cast-photo {
+      position: relative;
+      width: 110px;
+      aspect-ratio: 1 / 1;
+      border-radius: 8px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #33191b, #1d1d1f);
+      border: 1px dashed rgba(255, 255, 255, 0.28);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 8px;
+      font-size: 11px;
+      color: #ccc;
+    }
+
+    .cast-photo img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+    }
+
+    .cast-photo img.loaded {
+      opacity: 1;
+    }
+
+    .cast-role {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--red);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .cast-name {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .cast-quote {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* 비슷한 콘텐츠 (특징 태그) */
+    .tags-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: #202020;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 14px;
+      font-weight: 600;
+      color: #f1f1f1;
+      transition: background 0.2s, border-color 0.2s, transform 0.15s;
+    }
+
+    .tag-pill:hover {
+      background: rgba(229, 9, 20, 0.18);
+      border-color: var(--red);
+      transform: translateY(-2px);
+    }
+
+    /* 109 어워드 & 어록관 미니 카드 */
+    .extra-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .extra-card {
+      background: var(--bg-elevated);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .extra-card h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .extra-card p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* 하단 크레딧 */
+    footer {
+      margin-top: 24px;
+      padding: 36px 5% 48px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: #0f0f0f;
+      color: #8c8c8c;
+      font-size: 13px;
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    footer strong {
+      color: #e5e5e5;
+    }
+
+    /* 모달 */
+    .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.72);
+      z-index: 300;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 1rem;
-      z-index: 1000;
+      padding: 20px;
     }
 
-    .modal-bg.open { display: flex; }
-
-    .modal {
-      background: #fff;
-      border-radius: 20px;
-      max-width: 480px;
-      width: 100%;
-      padding: 2rem 1.6rem;
-      text-align: center;
+    .modal-backdrop.open {
+      display: flex;
     }
 
-    .modal h3 { font-family: 'Black Han Sans', sans-serif; font-size: 1.6rem; color: var(--navy); margin-bottom: 0.6rem; }
-    .modal .names { background: var(--cream); border-radius: 12px; padding: 0.85rem 1rem; font-weight: 700; color: var(--red); margin: 0.9rem 0; }
-    .modal p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.3rem; }
-
-    .lightbox-img {
-      max-width: 100%;
-      max-height: 68vh;
+    .modal-box {
+      width: min(560px, 100%);
+      background: #1a1a1a;
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 12px;
-      margin-bottom: 0.8rem;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      animation: popIn 0.2s ease;
     }
 
-    .close-btn {
-      background: var(--navy);
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.1);
       color: #fff;
       border: none;
-      padding: 0.65rem 1.4rem;
-      border-radius: 999px;
-      font-weight: 700;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 18px;
       cursor: pointer;
     }
 
-    footer {
-      text-align: center;
-      padding: 1.8rem 1rem 3rem;
-      color: var(--muted);
-      font-size: 0.9rem;
-      border-top: 1px solid var(--border);
+    .modal-body {
+      padding: 20px;
+      font-size: 14px;
+      color: #e0e0e0;
+      line-height: 1.7;
     }
 
-    @media (max-width: 760px) {
-      .hero { grid-template-columns: 1fr; padding: 2.3rem 1.4rem; }
-      .t-item { grid-template-columns: 1fr; }
-      .nav-inner { flex-direction: column; align-items: stretch; }
-      .logo { justify-content: center; }
-      .nav-links { justify-content: center; }
+    .modal-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #111;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      display: grid;
+      place-items: center;
+      border: 1px dashed rgba(255, 255, 255, 0.25);
+      color: #bbb;
+      font-size: 12px;
+    }
+
+    .modal-media img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+    }
+
+    .modal-media img.loaded {
+      opacity: 1;
+    }
+
+    /* 토스트 */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(20, 20, 20, 0.95);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 400;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* 반응형 */
+    @media (max-width: 1024px) {
+      .episodes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .cast-grid,
+      .extra-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .navbar {
+        padding: 14px 16px;
+      }
+      .nav-left {
+        gap: 16px;
+      }
+      .logo {
+        font-size: 26px;
+      }
+      .nav-links {
+        gap: 14px;
+        font-size: 13px;
+      }
+      .profile-chip span {
+        display: none;
+      }
+      .profile-chip {
+        padding: 4px;
+      }
+      .hero {
+        min-height: 78vh;
+        padding: 110px 18px 56px;
+      }
+      .hero-slot-badge {
+        top: 72px;
+        right: 16px;
+        font-size: 11px;
+        padding: 7px 10px;
+      }
+      .section {
+        padding: 24px 18px 34px;
+      }
+      .episodes-grid {
+        grid-template-columns: 1fr;
+      }
+      .cast-card {
+        grid-template-columns: 84px minmax(0, 1fr);
+        gap: 12px;
+      }
+      .cast-photo {
+        width: 84px;
+      }
     }
   </style>
 </head>
 <body>
-  <canvas id="confetti-canvas"></canvas>
 
-  <!-- 상단 메뉴바 -->
-  <nav class="navbar">
-    <div class="nav-inner">
-      <div class="logo" onclick="showPage('home')">109 <span>WRAPPED</span></div>
-      <div class="nav-links">
-        <button class="nav-btn active" data-page="home" onclick="showPage('home')">홈</button>
-        <button class="nav-btn" data-page="timeline" onclick="showPage('timeline')">타임라인</button>
-        <button class="nav-btn" data-page="gallery" onclick="showPage('gallery')">포토 갤러리</button>
-        <button class="nav-btn" data-page="awards" onclick="showPage('awards')">명예의 전당</button>
-        <button class="nav-btn" data-page="quotes" onclick="showPage('quotes')">어록 뽑기</button>
+  <!-- 1. 상단 바 -->
+  <header class="navbar" id="navbar">
+    <div class="nav-left">
+      <a href="#home" class="logo">CLASSFLIX</a>
+      <ul class="nav-links">
+        <li><a href="#home" class="active">홈</a></li>
+        <li><a href="#episodes">시즌 1(2026)</a></li>
+        <li><a href="#awards">109 어워드</a></li>
+        <li><a href="#quotes">어록관</a></li>
+      </ul>
+    </div>
+    <div class="nav-right">
+      <div class="profile-chip">
+        <div class="profile-avatar">109</div>
+        <span>43기 스페인어과</span>
       </div>
     </div>
-  </nav>
+  </header>
 
-  <!-- 1. 홈 -->
-  <section id="page-home" class="page active">
-    <div class="container">
-      <div class="hero">
+  <!-- 1-2. 메인 포스터 영역 -->
+  <section class="hero" id="home">
+    <img class="hero-bg-img" data-file="hero.jpg" alt="우리들의 109 메인 포스터" />
+    <div class="hero-slot-badge">
+      📸 메인 사진 자리: <strong>images/hero.jpg</strong>
+    </div>
+
+    <div class="hero-content">
+      <div class="series-kicker">
+        <span class="n-badge">C</span>
+        <span>오리지널 시리즈</span>
+      </div>
+
+      <h1 class="hero-title">우리들의 109</h1>
+      <p class="hero-subtitle">109: ¡Ánimo a todos!</p>
+
+      <div class="meta-row">
+        <span>2026</span>
+        <span class="meta-divider">|</span>
+        <span class="meta-age">15+</span>
+        <span class="meta-divider">|</span>
+        <span>시즌 1 (109부작)</span>
+        <span class="meta-divider">|</span>
+        <span class="meta-match">99% 일치</span>
+        <span class="meta-divider">|</span>
+        <span>시트콤 · 청춘 · 힐링 · 단합</span>
+      </div>
+
+      <p class="hero-copy">"할 때는 정리천재, 놀 때는 텐션 만렙 — 1년 내내 시트콤이었던 109의 기록"</p>
+      <p class="series-feature">시리즈 특징: <strong>알잘탁깔센</strong> (알아서 잘 탁균쌤처럼 깔끔하고 센스있게)</p>
+
+      <div class="btn-row">
+        <button class="btn btn-play" id="playBtn">▶ 정주행 시작</button>
+        <button class="btn btn-secondary" id="wishBtn">+ 찜한 추억</button>
+        <button class="btn btn-secondary" id="infoBtn">ⓘ 109 상세 정보</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 지금 뜨는 우리 반 에피소드 -->
+  <section class="section" id="episodes">
+    <div class="section-header">
+      <h2 class="section-title">지금 뜨는 우리 반 에피소드</h2>
+      <span class="section-note">카드를 누르면 크게 볼 수 있어요</span>
+    </div>
+    <div class="episodes-grid" id="episodesGrid"></div>
+  </section>
+
+  <!-- 3. 출연진 (Cast) / 109 명예의 전당 -->
+  <section class="section" id="awards">
+    <div class="section-header">
+      <h2 class="section-title">출연진 (Cast) · 109 명예의 전당</h2>
+    </div>
+    <div class="cast-grid">
+      <div class="cast-card">
+        <div class="cast-photo">
+          <img data-file="cast-director.jpg" alt="총괄 디렉터 탁균쌤" />
+          <span>images/<br />cast-director.jpg</span>
+        </div>
         <div>
-          <div class="badge">대일외고 43기 스페인어과 · 1학년 9반</div>
-          <h1>2026<br />109 WRAPPED</h1>
-          <p>할 때는 제대로 하고, 놀 때는 끝까지 달린<br />정 많고, 정리 잘하고, 드립력 만렙 109의 한 해 결산</p>
-          <div class="hero-actions">
-            <button class="btn-primary" onclick="launchConfetti()">꽃가루 터뜨리기</button>
-            <button class="btn-ghost" onclick="showPage('gallery')">사진 보러가기 →</button>
-          </div>
-        </div>
-
-        <!-- 대표 단체사진 넣는 곳: images/group.jpg -->
-        <div class="hero-photo" onclick="openLightbox('images/group.jpg', '2026 109 단체사진')">
-          <img src="images/group.jpg" alt="109 단체사진" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-          <div class="photo-placeholder" style="display:none;">
-            <span class="icon">📸</span>
-            <strong>대표 단체사진 자리</strong><br />
-            <code>images/group.jpg</code> 넣으면 표시돼요!
-          </div>
+          <div class="cast-role">총괄 디렉터 · 담임선생님</div>
+          <div class="cast-name">탁균쌤 (탁귱T)</div>
+          <div class="cast-quote">"고생 많았습니다 아동들"</div>
         </div>
       </div>
 
-      <h2 class="sec-title">109 핵심 성격 카드</h2>
-      <p class="sec-sub">카드를 클릭해서 뒤집어 보세요.</p>
-      <div class="grid-cards">
-        <div class="flip-card" onclick="this.classList.toggle('flipped')">
-          <div class="flip-inner">
-            <div class="flip-front">
-              <div class="emoji">📚</div>
-              <h3>정리천재 집단</h3>
-              <span>클릭해서 보기 →</span>
-            </div>
-            <div class="flip-back">매일 밤 알림장, 시험범위, 기출문제, 필기, 답지 공유까지! 서로 빈틈없이 챙기는 상부상조의 정석.</div>
-          </div>
+      <div class="cast-card">
+        <div class="cast-photo">
+          <img data-file="cast-109.jpg" alt="109 아동들" />
+          <span>images/<br />cast-109.jpg</span>
         </div>
-        <div class="flip-card" onclick="this.classList.toggle('flipped')">
-          <div class="flip-inner">
-            <div class="flip-front">
-              <div class="emoji">🎂</div>
-              <h3>이벤트에 진심</h3>
-              <span>클릭해서 보기 →</span>
-            </div>
-            <div class="flip-back">스승의 날 케이크, 교생쌤 송별회, 담임쌤 생신 영상편지까지! 도안·픽업·정산 일사불란 추진력.</div>
-          </div>
-        </div>
-        <div class="flip-card" onclick="this.classList.toggle('flipped')">
-          <div class="flip-inner">
-            <div class="flip-front">
-              <div class="emoji">💬</div>
-              <h3>티키타카 맛집</h3>
-              <span>클릭해서 보기 →</span>
-            </div>
-            <div class="flip-back">밤 10시만 넘으면 공지방도 수다방으로 변신! 웃음 끊길 틈 없는 에너지.</div>
-          </div>
-        </div>
-        <div class="flip-card" onclick="this.classList.toggle('flipped')">
-          <div class="flip-inner">
-            <div class="flip-front">
-              <div class="emoji">🏆</div>
-              <h3>마음만은 이미 1등</h3>
-              <span>클릭해서 보기 →</span>
-            </div>
-            <div class="flip-back">체육한마당 피켓부터 랭페 연습까지, 장난치다가도 본무대 다가오면 하나로 단합!</div>
-          </div>
+        <div>
+          <div class="cast-role">주연 · 대일외고 43기 스페인어과</div>
+          <div class="cast-name">109 아동들</div>
+          <div class="cast-quote">할 때는 정리천재, 놀 때는 텐션 만렙인 1학년 9반 전원</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 2. 타임라인 -->
-  <section id="page-timeline" class="page">
-    <div class="container">
-      <h2 class="sec-title">2026 타임라인</h2>
-      <p class="sec-sub">계절을 눌러보고, 오른쪽 썸네일 칸에 사진을 넣어보세요.</p>
-      <div class="filter-bar">
-        <button class="filter-btn active" onclick="filterTimeline('all', this)">전체</button>
-        <button class="filter-btn" onclick="filterTimeline('spring', this)">봄</button>
-        <button class="filter-btn" onclick="filterTimeline('summer', this)">초여름</button>
-        <button class="filter-btn" onclick="filterTimeline('fall', this)">가을</button>
-        <button class="filter-btn" onclick="filterTimeline('winter', this)">겨울</button>
+  <!-- 3-2. 어록관 & 비슷한 콘텐츠 -->
+  <section class="section" id="quotes">
+    <div class="section-header">
+      <h2 class="section-title">어록관 · 109 명대사</h2>
+    </div>
+    <div class="extra-grid">
+      <div class="extra-card">
+        <h3>💬 "고생 많았습니다 아동들"</h3>
+        <p>109를 든든하게 이끌어준 총괄 디렉터 탁균쌤의 한마디. 1년 동안 함께 울고 웃은 모든 순간의 엔딩 크레딧 같은 문장.</p>
       </div>
-      <div class="timeline">
-        <div class="t-item spring" data-season="spring">
-          <div>
-            <div class="t-tag">SPRING · 4~5월</div>
-            <h3>적응기와 마니또, 첫 서프라이즈</h3>
-            <p>첫 중간고사와 야자에 맞서 기출·필기 대방출! 5줄 편지 미션 마니또, 스승의 날 잉어킹 케이크, 교생 예은쌤 송별 이벤트까지 대성공.</p>
-          </div>
-          <!-- 사진 바꾸는 곳: images/spring.jpg -->
-          <div class="t-thumb" onclick="openLightbox('images/spring.jpg', '봄 · 스승의 날 & 마니또')">
-            <img src="images/spring.jpg" alt="봄 추억" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-            <span style="display:none;">📷<br/>images/spring.jpg</span>
-          </div>
-        </div>
-        <div class="t-item summer" data-season="summer">
-          <div>
-            <div class="t-tag">SUMMER · 6~7월</div>
-            <h3>대일한마당 & 1학기 완주</h3>
-            <p>개성 만점 피켓 제작과 정밀 n빵 정산! 폭풍 수행평가와 기말고사를 넘기고 여름방학 자습까지 묵묵히 완주.</p>
-          </div>
-          <!-- 사진 바꾸는 곳: images/summer.jpg -->
-          <div class="t-thumb" onclick="openLightbox('images/summer.jpg', '초여름 · 대일한마당')">
-            <img src="images/summer.jpg" alt="여름 추억" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-            <span style="display:none;">📷<br/>images/summer.jpg</span>
-          </div>
-        </div>
-        <div class="t-item fall" data-season="fall">
-          <div>
-            <div class="t-tag">FALL · 8~10월</div>
-            <h3>글로벌 109 & 상하이 소테교</h3>
-            <p>담임쌤 생신 영상편지 촬영, 언론 기사까지 탄 경복궁 글로벌문화교류, 그리고 디즈니랜드 불꽃쇼·뤼신공원이 함께한 상하이 수학여행!</p>
-          </div>
-          <!-- 사진 바꾸는 곳: images/fall.jpg -->
-          <div class="t-thumb" onclick="openLightbox('images/fall.jpg', '가을 · 상하이 소테교')">
-            <img src="images/fall.jpg" alt="가을 추억" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-            <span style="display:none;">📷<br/>images/fall.jpg</span>
-          </div>
-        </div>
-        <div class="t-item winter" data-season="winter">
-          <div>
-            <div class="t-tag">WINTER · 11~12월</div>
-            <h3>랭페 하드트레이닝 & 연말</h3>
-            <p>외국어합창제 대상 목표 맹연습! 기말고사와 12월 단체사진으로 109의 한 해를 훈훈하게 마무리.</p>
-          </div>
-          <!-- 사진 바꾸는 곳: images/winter.jpg -->
-          <div class="t-thumb" onclick="openLightbox('images/winter.jpg', '겨울 · 랭페 & 단체사진')">
-            <img src="images/winter.jpg" alt="겨울 추억" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-            <span style="display:none;">📷<br/>images/winter.jpg</span>
-          </div>
-        </div>
+      <div class="extra-card">
+        <h3>💬 "이 마을에서는 탁균쌤이 이장임."</h3>
+        <p>109의 모든 서사가 시작된 레전드 오프닝 명대사. 할 때는 알잘탁깔센, 놀 때는 1년 내내 시트콤!</p>
       </div>
     </div>
   </section>
 
-  <!-- 3. 포토 갤러리 -->
-  <section id="page-gallery" class="page">
-    <div class="container">
-      <h2 class="sec-title">109 포토 갤러리</h2>
-      <p class="sec-sub">사진을 클릭하면 크게 볼 수 있어요.</p>
-
-      <div class="gallery-toolbar">
-        <p>💡 <strong>테스트용 미리보기:</strong> 지금 당장 내 기기에서 사진을 골라 어떻게 보일지 테스트해볼 수 있어요. (실제 웹사이트에 고정하려면 <code>images/</code> 폴더에 올려주세요!)</p>
-        <label class="btn-primary" style="display:inline-block;">
-          + 미리보기 사진 추가
-          <input type="file" accept="image/*" multiple style="display:none;" onchange="previewPhotos(event)" />
-        </label>
-      </div>
-
-      <div class="gallery-grid" id="gallery-grid">
-        <!-- 사진 바꾸는 곳 1 -->
-        <div class="photo-card" onclick="openLightbox('images/cake.jpg', '스승의 날 잉어킹 케이크')">
-          <div class="photo-frame">
-            <img src="images/cake.jpg" alt="스승의 날 케이크" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-            <div class="photo-placeholder" style="display:none;"><span class="icon">🎂</span><code>images/cake.jpg</code></div>
-          </div>
-          <div class="photo-meta"><h4>스승의 날 서프라이즈</h4><span>2026.05 · 잉어킹 케이크</span></div>
-        </div>
-        <!-- 사진 바꾸는 곳 2 -->
-        <div class="photo-card" onclick="openLightbox('images/sports.jpg', '대일한마당 피켓')">
-          <div class="photo-frame">
-            <img src="images/sports.jpg" alt="대일한마당" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-            <div class="photo-placeholder" style="display:none;"><span class="icon">🏃</span><code>images/sports.jpg</code></div>
-          </div>
-          <div class="photo-meta"><h4>대일한마당</h4><span>2026.06 · 피켓 & 응원전</span></div>
-        </div>
-        <!-- 사진 바꾸는 곳 3 -->
-        <div class="photo-card" onclick="openLightbox('images/gyeongbok.jpg', '경복궁 글로벌문화교류')">
-          <div class="photo-frame">
-            <img src="images/gyeongbok.jpg" alt="경복궁 교류" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-            <div class="photo-placeholder" style="display:none;"><span class="icon">🏯</span><code>images/gyeongbok.jpg</code></div>
-          </div>
-          <div class="photo-meta"><h4>경복궁 글로벌문화교류</h4><span>2026.09 · 언론 기사 화제</span></div>
-        </div>
-        <!-- 사진 바꾸는 곳 4 -->
-        <div class="photo-card" onclick="openLightbox('images/disney.jpg', '상하이 디즈니랜드 불꽃쇼')">
-          <div class="photo-frame">
-            <img src="images/disney.jpg" alt="상하이 디즈니랜드" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-            <div class="photo-placeholder" style="display:none;"><span class="icon">🎆</span><code>images/disney.jpg</code></div>
-          </div>
-          <div class="photo-meta"><h4>상하이 소테교</h4><span>2026.10 · 디즈니랜드 불꽃쇼</span></div>
-        </div>
-        <!-- 사진 바꾸는 곳 5 -->
-        <div class="photo-card" onclick="openLightbox('images/choir.jpg', '외국어합창제(랭페)')">
-          <div class="photo-frame">
-            <img src="images/choir.jpg" alt="랭페" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-            <div class="photo-placeholder" style="display:none;"><span class="icon">🎶</span><code>images/choir.jpg</code></div>
-          </div>
-          <div class="photo-meta"><h4>외국어합창제(랭페)</h4><span>2026.11 · 대상 목표 맹연습</span></div>
-        </div>
-        <!-- 사진 바꾸는 곳 6 -->
-        <div class="photo-card" onclick="openLightbox('images/group.jpg', '12월 단체사진')">
-          <div class="photo-frame">
-            <img src="images/group.jpg" alt="12월 단체사진" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-            <div class="photo-placeholder" style="display:none;"><span class="icon">📸</span><code>images/group.jpg</code></div>
-          </div>
-          <div class="photo-meta"><h4>12월 단체사진</h4><span>2026.12 · 1학년 9반 완주</span></div>
-        </div>
-      </div>
+  <section class="section" id="tags">
+    <div class="section-header">
+      <h2 class="section-title">비슷한 콘텐츠 (109의 숨은 특징 태그)</h2>
+    </div>
+    <div class="tags-wrap">
+      <span class="tag-pill">#우당탕탕_체육대회</span>
+      <span class="tag-pill">#긴급_시험기간</span>
+      <span class="tag-pill">#몰래_공차_야르</span>
+      <span class="tag-pill">#109_일상브이로그</span>
+      <span class="tag-pill">#영탁교_광신도들</span>
     </div>
   </section>
 
-  <!-- 4. 명예의 전당 -->
-  <section id="page-awards" class="page">
-    <div class="container">
-      <h2 class="sec-title">2026 109 명예의 전당</h2>
-      <p class="sec-sub">어워드 카드를 누르면 수상자 명단이 열립니다.</p>
-      <div class="award-grid">
-        <div class="award-card" onclick="openAward('알림장·자료·총무 어벤져스', '오시윤, 현지피티, 정가온천사귀자♡, 하희수, 박서현, 아현, 배윤혜, 구하윤', '매일 공지, 기출 공유, 일정 정리, 케이크·반티·피켓 정산까지 109를 굴러가게 만든 일등 공신들!')">
-          <div class="award-icon">🗂️</div>
-          <h3>알림장·자료·총무 어벤져스</h3>
-          <p>109가 굴러가게 만든 일등 공신들</p>
-        </div>
-        <div class="award-card" onclick="openAward('금손 디자인상', '민안', '케이크 도안부터 반의 비주얼 작업까지 뚝딱 만들어낸 109 공식 디자이너!')">
-          <div class="award-icon">🎨</div>
-          <h3>금손 디자인상</h3>
-          <p>도안부터 비주얼까지 완벽 제작</p>
-        </div>
-        <div class="award-card" onclick="openAward('분위기 메이커 & 드립 장인상', '원규현, 이서연, 수빈, 이시융, 쭈해, 박은정, 이영지, 황정윤', '단톡방이 조용할 틈이 없게 만든 텐션과 찰진 리액션의 주역들!')">
-          <div class="award-icon">🎤</div>
-          <h3>분위기 메이커 & 드립 장인상</h3>
-          <p>단톡방 웃음벨 담당 주역들</p>
-        </div>
-        <div class="award-card" onclick="openAward('숨은 문장가·신스틸러상', '김민기', '아이스크림 감사 인사부터 사극 톤의 진지한 멘트까지, 등장할 때마다 강렬한 존재감!')">
-          <div class="award-icon">✍️</div>
-          <h3>숨은 문장가·신스틸러상</h3>
-          <p>등장마다 임팩트 남기는 명문장가</p>
-        </div>
-        <div class="award-card" onclick="openAward('베스트 담임쌤 & 리액션상', '탁귱T (영탁T)', '아동들을 향한 애정 어린 잔소리와 장문 응원, 학생들의 장난까지 유쾌하게 받아주는 최고의 109 대장!')">
-          <div class="award-icon">👑</div>
-          <h3>베스트 담임쌤 & 리액션상</h3>
-          <p>109의 든든한 대장님</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. 어록 뽑기 -->
-  <section id="page-quotes" class="page">
-    <div class="container">
-      <div class="quote-box">
-        <div class="badge" style="margin-bottom:1rem;">109 어록 랜덤 뽑기</div>
-        <div class="quote-text" id="quote-text">"고생 많았습니다 아동들"</div>
-        <button class="btn-primary" onclick="nextQuote()">다른 어록 뽑기</button>
-      </div>
-    </div>
-  </section>
-
+  <!-- 하단 크레딧 -->
   <footer>
-    ¡Ánimo a todos! · 밀 그라시아쓰 109 · 2026
+    <strong>제작:</strong> 대일외고 43기 스페인어과 1학년 9반 일동 · 담임선생님(탁귱T)<br />
+    © 2026 CLASSFLIX ORIGINAL — 우리들의 109 (¡Ánimo a todos!)
   </footer>
 
-  <!-- 어워드 모달 -->
-  <div class="modal-bg" id="award-modal" onclick="if(event.target===this) closeModal('award-modal')">
-    <div class="modal">
-      <h3 id="m-title">어워드</h3>
-      <div class="names" id="m-names">수상자</div>
-      <p id="m-desc">설명</p>
-      <button class="close-btn" onclick="closeModal('award-modal')">닫기</button>
+  <!-- 상세 정보 / 에피소드 모달 -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modalTitle">109 상세 정보</h3>
+        <button class="modal-close" id="modalClose" aria-label="닫기">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
     </div>
   </div>
 
-  <!-- 사진 크게 보기 모달 -->
-  <div class="modal-bg" id="lightbox-modal" onclick="if(event.target===this) closeModal('lightbox-modal')">
-    <div class="modal" style="max-width:720px;">
-      <img id="lb-img" class="lightbox-img" src="" alt="사진 크게 보기" onerror="this.style.display='none'; document.getElementById('lb-empty').style.display='block';" />
-      <p id="lb-empty" style="display:none; padding:2rem 0;">아직 이 자리에 넣은 사진 파일이 없어요!<br/><code>images/</code> 폴더에 사진을 업로드하면 여기에 크게 뜹니다.</p>
-      <p id="lb-caption" style="font-weight:700; color:var(--navy);"></p>
-      <button class="close-btn" onclick="closeModal('lightbox-modal')">닫기</button>
-    </div>
-  </div>
+  <!-- 토스트 알림 -->
+  <div class="toast" id="toast"></div>
 
   <script>
-    function showPage(id) {
-      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      document.getElementById('page-' + id).classList.add('active');
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.page === id));
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    const quotes = [
-      '"고생 많았습니다 아동들"',
-      '"야 이거 공지방임! 대화방 가서 하슈"',
-      '"우리 반 정리천재들..."',
-      '"30번 만드시면서 우셨죠"',
-      '"나이트루틴 공유해주세요 쌤"',
-      '"업데이트 좀 해주세요 쌤"',
-      '"¡Ánimo a todos! 밀 그라시아쓰!"',
-      '"개구기 끼고 자기 (랭페 대상 목표)"'
+    // ★ 여기 배열에서 에피소드 제목, 설명, 사진 파일명을 자유롭게 수정하거나 추가할 수 있어요!
+    const EPISODES = [
+      {
+        ep: "EP. 01",
+        title: "안녕하세요 109입니다~ 이거 우리반임",
+        desc: '"이 마을에서는 탁균쌤이 이장임."',
+        file: "ep-01.jpg",
+        detail: "대일외고 43기 스페인어과 1학년 9반의 첫 만남과 시트콤 같은 한 해의 시작을 담은 오프닝 에피소드."
+      },
+      {
+        ep: "EP. 02",
+        title: "시험을 가져가",
+        desc: "시험 끝났으니 놀자구나!!",
+        file: "ep-02.jpg",
+        detail: "긴급 시험기간이 끝나자마자 텐션 만렙으로 돌아오는 109 아동들의 해방기."
+      },
+      {
+        ep: "EP. 03",
+        title: "109의 상하이 정복기",
+        desc: "현실 탈출",
+        file: "ep-03.jpg",
+        detail: "교실을 벗어나 새로운 추억을 쌓은 레전드 현실 탈출 에피소드."
+      },
+      {
+        ep: "EP. 04",
+        title: "랭페 준비기 그리고 결과",
+        desc: "자아비대 기간…",
+        file: "ep-04.jpg",
+        detail: "준비할 땐 정리천재, 무대에선 텐션 만렙! 109의 단합력이 폭발한 랭페 비하인드."
+      }
     ];
 
-    function nextQuote() {
-      const el = document.getElementById('quote-text');
-      let next = quotes[Math.floor(Math.random() * quotes.length)];
-      while (next === el.textContent && quotes.length > 1) {
-        next = quotes[Math.floor(Math.random() * quotes.length)];
+    // 확장자 자동 탐색 (.jpg -> .png -> .JPG -> .PNG)
+    function loadSmartImage(imgEl, filename) {
+      const baseName = filename.replace(/\.[^.]+$/, "");
+      const extMatch = filename.match(/\.[^.]+$/);
+      const primary = extMatch ? extMatch[0] : ".jpg";
+      const candidates = [primary, ".jpg", ".png", ".JPG", ".PNG", ".jpeg", ".JPEG"]
+        .filter((v, i, a) => a.indexOf(v) === i);
+
+      let idx = 0;
+      function tryNext() {
+        if (idx >= candidates.length) return;
+        const path = `images/${baseName}${candidates[idx++]}`;
+        const tester = new Image();
+        tester.onload = () => {
+          imgEl.src = path;
+          imgEl.classList.add("loaded");
+        };
+        tester.onerror = tryNext;
+        tester.src = path;
       }
-      el.textContent = next;
+      tryNext();
     }
 
-    function filterTimeline(season, btn) {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.querySelectorAll('.t-item').forEach(item => {
-        item.style.display = (season === 'all' || item.dataset.season === season) ? 'grid' : 'none';
-      });
+    // 에피소드 카드 렌더링
+    const episodesGrid = document.getElementById("episodesGrid");
+    EPISODES.forEach((item) => {
+      const card = document.createElement("article");
+      card.className = "ep-card";
+      card.innerHTML = `
+        <div class="thumb-wrap">
+          <span class="ep-badge">${item.ep}</span>
+          <img data-file="${item.file}" alt="${item.title}" />
+          <div class="thumb-placeholder">
+            <strong>📸 사진 자리</strong>
+            images/${item.file}
+          </div>
+        </div>
+        <div class="ep-body">
+          <h3 class="ep-title">${item.ep.replace("EP. ", "Ep.")} ${item.title}</h3>
+          <p class="ep-desc">${item.desc}</p>
+        </div>
+      `;
+      card.addEventListener("click", () => openEpisodeModal(item));
+      episodesGrid.appendChild(card);
+    });
+
+    // 모든 data-file 이미지 로드 시도
+    document.querySelectorAll("img[data-file]").forEach((img) => {
+      loadSmartImage(img, img.dataset.file);
+    });
+
+    // 스크롤 시 상단 바 배경 어둡게
+    const navbar = document.getElementById("navbar");
+    window.addEventListener("scroll", () => {
+      navbar.classList.toggle("scrolled", window.scrollY > 36);
+    });
+
+    // 토스트 알림
+    const toast = document.getElementById("toast");
+    let toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
     }
 
-    function openAward(title, names, desc) {
-      document.getElementById('m-title').textContent = title;
-      document.getElementById('m-names').textContent = names;
-      document.getElementById('m-desc').textContent = desc;
-      document.getElementById('award-modal').classList.add('open');
-      launchConfetti();
+    // 버튼 동작
+    document.getElementById("playBtn").addEventListener("click", () => {
+      document.getElementById("episodes").scrollIntoView({ behavior: "smooth" });
+      showToast("시즌 1 정주행을 시작합니다! ▶");
+    });
+
+    const wishBtn = document.getElementById("wishBtn");
+    let isSaved = false;
+    wishBtn.addEventListener("click", () => {
+      isSaved = !isSaved;
+      wishBtn.classList.toggle("saved", isSaved);
+      wishBtn.textContent = isSaved ? "✓ 찜한 추억 완료" : "+ 찜한 추억";
+      showToast(isSaved ? "109의 추억을 찜 목록에 담았어요!" : "찜 목록에서 해제했어요.");
+    });
+
+    // 모달 제어
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+    const modalClose = document.getElementById("modalClose");
+
+    function closeModal() {
+      modalBackdrop.classList.remove("open");
     }
 
-    function openLightbox(src, caption) {
-      const img = document.getElementById('lb-img');
-      const empty = document.getElementById('lb-empty');
-      img.style.display = 'block';
-      empty.style.display = 'none';
-      img.src = src;
-      document.getElementById('lb-caption').textContent = caption;
-      document.getElementById('lightbox-modal').classList.add('open');
-    }
+    modalClose.addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
 
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
-    }
+    document.getElementById("infoBtn").addEventListener("click", () => {
+      modalTitle.textContent = "우리들의 109 — 상세 정보";
+      modalBody.innerHTML = `
+        <p style="margin-bottom:10px;"><strong>타이틀:</strong> 우리들의 109 (109: ¡Ánimo a todos!)</p>
+        <p style="margin-bottom:10px;"><strong>장르:</strong> 시트콤 · 청춘 · 힐링 · 단합</p>
+        <p style="margin-bottom:10px;"><strong>시리즈 특징:</strong> 알잘탁깔센 (알아서 잘 탁균쌤처럼 깔끔하고 센스있게)</p>
+        <p style="margin-bottom:10px;"><strong>출연:</strong> 109 아동들, 총괄 디렉터 탁균쌤 ("고생 많았습니다 아동들")</p>
+        <p style="color:#b3b3b3;"><strong>제작:</strong> 대일외고 43기 스페인어과 1학년 9반 일동 · 담임선생님(탁귱T)</p>
+      `;
+      modalBackdrop.classList.add("open");
+    });
 
-    // 테스트용 로컬 사진 미리보기
-    function previewPhotos(event) {
-      const grid = document.getElementById('gallery-grid');
-      Array.from(event.target.files).forEach(file => {
-        const url = URL.createObjectURL(file);
-        const card = document.createElement('div');
-        card.className = 'photo-card';
-        card.onclick = () => openLightbox(url, file.name);
-        card.innerHTML = `
-          <div class="photo-frame"><img src="${url}" alt="${file.name}" /></div>
-          <div class="photo-meta"><h4>${file.name}</h4><span>미리보기 (새로고침하면 초기화)</span></div>
-        `;
-        grid.prepend(card);
-      });
-    }
-
-    // 꽃가루 효과
-    const canvas = document.getElementById('confetti-canvas');
-    const ctx = canvas.getContext('2d');
-    let pieces = [];
-    let animId = null;
-
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-
-    function launchConfetti() {
-      const colors = ['#e63946', '#ffb703', '#1d3557', '#457b9d', '#2a9d8f'];
-      for (let i = 0; i < 90; i++) {
-        pieces.push({
-          x: window.innerWidth * 0.5 + (Math.random() - 0.5) * 200,
-          y: window.innerHeight * 0.35,
-          vx: (Math.random() - 0.5) * 14,
-          vy: -Math.random() * 12 - 4,
-          size: Math.random() * 8 + 5,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          rot: Math.random() * 360,
-          vr: (Math.random() - 0.5) * 12
-        });
-      }
-      if (!animId) updateConfetti();
-    }
-
-    function updateConfetti() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      pieces.forEach(p => {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += 0.35;
-        p.rot += p.vr;
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate((p.rot * Math.PI) / 180);
-        ctx.fillStyle = p.color;
-        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
-        ctx.restore();
-      });
-      pieces = pieces.filter(p => p.y < canvas.height + 30);
-      animId = pieces.length > 0 ? requestAnimationFrame(updateConfetti) : null;
+    function openEpisodeModal(item) {
+      modalTitle.textContent = `${item.ep} · ${item.title}`;
+      modalBody.innerHTML = `
+        <div class="modal-media">
+          <img id="modalEpImg" alt="${item.title}" />
+          <span>images/${item.file} 업로드 시 이곳에 크게 표시돼요</span>
+        </div>
+        <p style="font-size:15px; font-weight:700; color:#fff; margin-bottom:6px;">${item.desc}</p>
+        <p style="color:#b3b3b3;">${item.detail}</p>
+      `;
+      loadSmartImage(document.getElementById("modalEpImg"), item.file);
+      modalBackdrop.classList.add("open");
     }
   </script>
 </body>
