@@ -2,154 +2,227 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#141414" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0d0d0e" />
   <title>CLASSFLIX — 우리들의 109</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #141414;
-      --bg-elevated: #1c1c1c;
-      --surface: #222222;
+      --outer-bg: #0c0c0d;
+      --frame-bg: #141414;
+      --card-bg: #1b1b1c;
       --red: #e50914;
-      --red-dark: #b20710;
-      --text: #ffffff;
-      --muted: #b3b3b3;
       --green: #46d369;
-      --border: rgba(255, 255, 255, 0.14);
+      --text: #ffffff;
+      --muted: #b8b8b8;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background: var(--bg);
+    html, body {
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(229, 9, 20, 0.14), transparent 46%),
+        linear-gradient(180deg, #101011 0%, #09090a 100%);
       color: var(--text);
       font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.5;
-      overflow-x: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    /* 상단 네비게이션 바 */
-    .navbar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
+    /* 한 화면 고정 프레임 */
+    .showcase-shell {
+      width: 100%;
+      max-width: 980px;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: var(--frame-bg);
+      overflow: hidden;
+    }
+
+    @media (min-width: 720px) {
+      body {
+        padding: 16px;
+      }
+      .showcase-shell {
+        height: min(94dvh, 760px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 18px;
+        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
+      }
+    }
+
+    /* 1. 상단 바 */
+    .topbar {
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 16px 5%;
-      background: linear-gradient(180deg, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0) 100%);
-      transition: background 0.3s ease, border-color 0.3s ease;
+      gap: 10px;
+      padding: 10px 14px 6px;
+      background: linear-gradient(180deg, rgba(10, 10, 10, 0.98) 0%, rgba(20, 20, 20, 0.92) 100%);
     }
 
-    .navbar.scrolled {
-      background: rgba(20, 20, 20, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .nav-left {
+    .topbar-left {
       display: flex;
-      align-items: center;
-      gap: 32px;
+      align-items: flex-end;
+      gap: 14px;
       min-width: 0;
+    }
+
+    .brand-group {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-kicker {
+      font-size: 8.5px;
+      font-weight: 500;
+      color: #cfcfcf;
+      line-height: 1.1;
     }
 
     .logo {
       font-family: "Bebas Neue", sans-serif;
-      font-size: 32px;
-      letter-spacing: 2px;
+      font-size: 24px;
+      line-height: 0.92;
+      letter-spacing: 1.2px;
       color: var(--red);
-      text-decoration: none;
-      line-height: 1;
-      text-shadow: 0 2px 12px rgba(229, 9, 20, 0.35);
-      flex-shrink: 0;
+      text-shadow: 0 2px 10px rgba(229, 9, 20, 0.35);
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 10px;
       list-style: none;
-      font-size: 14px;
-      color: #e5e5e5;
+      font-size: 11.5px;
+      color: #cfcfcf;
+      padding-bottom: 2px;
       white-space: nowrap;
-      overflow-x: auto;
-      scrollbar-width: none;
     }
 
-    .nav-links::-webkit-scrollbar {
-      display: none;
-    }
-
-    .nav-links a {
+    .nav-links button {
+      background: none;
+      border: none;
       color: inherit;
-      text-decoration: none;
-      transition: color 0.2s;
+      font-family: inherit;
+      font-size: inherit;
       font-weight: 500;
+      cursor: pointer;
+      padding: 2px 0;
+      position: relative;
     }
 
-    .nav-links a:hover,
-    .nav-links a.active {
+    .nav-links button.active {
       color: #ffffff;
-      font-weight: 700;
+      font-weight: 800;
     }
 
-    .nav-right {
+    .nav-links button.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2px;
+      background: var(--red);
+      border-radius: 2px;
+    }
+
+    .topbar-right {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 8px;
       flex-shrink: 0;
     }
 
-    .profile-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      color: #fff;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 5px 10px 5px 5px;
-      border-radius: 6px;
+    .icon-btn {
+      background: transparent;
+      border: none;
+      color: #e5e5e5;
+      font-size: 13px;
+      cursor: pointer;
+      padding: 2px;
     }
 
     .profile-avatar {
       width: 24px;
       height: 24px;
       border-radius: 4px;
-      background: linear-gradient(135deg, var(--red), #ff6b4a);
+      background: linear-gradient(135deg, #2b6cb0, #46d369);
       display: grid;
       place-items: center;
-      font-size: 10px;
+      font-size: 9px;
       font-weight: 900;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
     }
 
-    /* 메인 포스터(히어로) 영역 */
-    .hero {
-      position: relative;
-      min-height: 86vh;
+    /* 서브 배너 */
+    .sub-banner {
+      flex-shrink: 0;
+      padding: 2px 14px 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #f3f3f3;
+    }
+
+    /* 탭 화면 컨테이너 */
+    .tab-views {
+      flex: 1;
+      min-height: 0;
       display: flex;
-      align-items: flex-end;
-      padding: 120px 5% 84px;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .tab-panel {
+      display: none;
+      flex: 1;
+      min-height: 0;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .tab-panel.active {
+      display: flex;
+    }
+
+    /* [홈 / 시즌 1] 메인 포스터 영역 — 남은 세로 공간을 자동 채움 */
+    .hero-wrap {
+      flex: 1;
+      min-height: 0;
+      padding: 0 14px;
+      display: flex;
+    }
+
+    .hero-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      border-radius: 10px;
       overflow: hidden;
       background:
-        radial-gradient(circle at 74% 30%, rgba(229, 9, 20, 0.28), transparent 44%),
-        radial-gradient(circle at 20% 20%, rgba(255, 193, 7, 0.12), transparent 40%),
-        linear-gradient(135deg, #0b0b0b 0%, #1d1516 55%, #141414 100%);
+        radial-gradient(circle at 72% 28%, rgba(229, 9, 20, 0.26), transparent 46%),
+        linear-gradient(135deg, #2d2520 0%, #191819 52%, #111112 100%);
+      display: flex;
+      align-items: flex-end;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
     }
 
     .hero-bg-img {
@@ -158,43 +231,37 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center;
+      object-position: center 30%;
       opacity: 0;
-      transition: opacity 0.4s ease;
+      transition: opacity 0.35s ease;
       z-index: 0;
     }
 
     .hero-bg-img.loaded {
-      opacity: 0.72;
+      opacity: 1;
     }
 
-    .hero::before {
+    .hero-card::after {
       content: "";
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(90deg, rgba(20, 20, 20, 0.94) 0%, rgba(20, 20, 20, 0.72) 45%, rgba(20, 20, 20, 0.18) 100%),
-        linear-gradient(180deg, rgba(20, 20, 20, 0.35) 0%, rgba(20, 20, 20, 0) 40%, #141414 100%);
+        linear-gradient(180deg, rgba(16, 16, 16, 0.06) 0%, rgba(16, 16, 16, 0.04) 32%, rgba(14, 14, 14, 0.76) 68%, rgba(14, 14, 14, 0.96) 100%),
+        linear-gradient(90deg, rgba(14, 14, 14, 0.78) 0%, rgba(14, 14, 14, 0.25) 55%, rgba(14, 14, 14, 0.04) 100%);
       z-index: 1;
     }
 
-    /* 메인 사진 미업로드 시 안내 슬롯 */
     .hero-slot-badge {
       position: absolute;
-      right: 5%;
-      top: 96px;
+      right: 10px;
+      top: 10px;
       z-index: 2;
-      padding: 10px 14px;
-      border: 1px dashed rgba(255, 255, 255, 0.35);
-      background: rgba(0, 0, 0, 0.52);
-      border-radius: 8px;
-      font-size: 12px;
-      color: #ddd;
-      backdrop-filter: blur(4px);
-    }
-
-    .hero-slot-badge strong {
-      color: #fff;
+      padding: 5px 8px;
+      border: 1px dashed rgba(255, 255, 255, 0.38);
+      background: rgba(0, 0, 0, 0.56);
+      border-radius: 6px;
+      font-size: 9.5px;
+      color: #e0e0e0;
     }
 
     .hero-bg-img.loaded + .hero-slot-badge {
@@ -204,59 +271,81 @@
     .hero-content {
       position: relative;
       z-index: 2;
-      max-width: 680px;
+      padding: 14px 14px 12px;
+      width: 100%;
     }
 
-    .series-kicker {
+    .top10-row {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
-      font-size: 13px;
+      gap: 7px;
+      margin-bottom: 5px;
+      font-size: 11.5px;
       font-weight: 700;
-      letter-spacing: 3px;
-      color: #e5e5e5;
+      color: #fff;
     }
 
-    .n-badge {
-      display: inline-grid;
-      place-items: center;
-      width: 24px;
-      height: 24px;
+    .top10-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
       border-radius: 3px;
       background: var(--red);
       color: #fff;
       font-family: "Bebas Neue", sans-serif;
-      font-size: 20px;
-      letter-spacing: 0;
-      line-height: 1;
+      line-height: 0.85;
+      padding-top: 1px;
+    }
+
+    .top10-badge small {
+      font-size: 7px;
+    }
+
+    .top10-badge span {
+      font-size: 12px;
     }
 
     .hero-title {
-      font-size: clamp(44px, 7.5vw, 76px);
+      font-size: clamp(28px, 7.8vw, 52px);
       font-weight: 900;
-      letter-spacing: -1.5px;
-      line-height: 1.05;
-      margin-bottom: 6px;
-      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.6);
+      letter-spacing: -1.2px;
+      line-height: 1.04;
+      margin-bottom: 5px;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.65);
     }
 
-    .hero-subtitle {
-      font-size: clamp(16px, 2.2vw, 22px);
-      font-weight: 700;
-      color: #ffdd66;
-      letter-spacing: 0.4px;
-      margin-bottom: 18px;
+    .hero-title .accent {
+      color: var(--red);
+    }
+
+    .hero-copy {
+      font-size: clamp(11.5px, 3vw, 14.5px);
+      font-weight: 500;
+      color: #f3f3f3;
+      margin-bottom: 6px;
+      line-height: 1.35;
     }
 
     .meta-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px 12px;
-      font-size: 14px;
-      color: #e5e5e5;
-      margin-bottom: 12px;
+      gap: 4px 7px;
+      font-size: 10.5px;
+      color: #e2e2e2;
+      margin-bottom: 4px;
+    }
+
+    .meta-age {
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      padding: 0 4px;
+      border-radius: 3px;
+      font-size: 9.5px;
+      font-weight: 700;
+      line-height: 1.4;
     }
 
     .meta-match {
@@ -264,59 +353,43 @@
       font-weight: 700;
     }
 
-    .meta-age {
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      padding: 1px 6px;
-      border-radius: 3px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .meta-divider {
-      color: #666;
-    }
-
-    .hero-copy {
-      font-size: clamp(15px, 2vw, 19px);
-      font-weight: 500;
-      color: #f3f3f3;
-      margin-bottom: 10px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
-    }
-
     .series-feature {
-      font-size: 14px;
-      color: var(--muted);
-      margin-bottom: 24px;
+      font-size: 10px;
+      color: #c8c8c8;
+      margin-bottom: 10px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .series-feature strong {
-      color: #ffffff;
+      color: #fff;
     }
 
     .btn-row {
       display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
+      flex-wrap: nowrap;
+      gap: 7px;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 12px 24px;
-      border-radius: 6px;
+      gap: 4px;
+      padding: 7px 12px;
+      border-radius: 5px;
       border: none;
       font-family: inherit;
-      font-size: 15px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.16s ease, opacity 0.2s ease, background 0.2s ease;
+      white-space: nowrap;
+      transition: transform 0.12s ease, background 0.2s ease;
     }
 
-    .btn:hover {
-      transform: translateY(-2px);
+    .btn:active {
+      transform: scale(0.96);
     }
 
     .btn-play {
@@ -324,81 +397,54 @@
       color: #111111;
     }
 
-    .btn-play:hover {
-      background: #e6e6e6;
-    }
-
     .btn-secondary {
-      background: rgba(109, 109, 110, 0.68);
+      background: rgba(110, 110, 112, 0.65);
       color: #ffffff;
       backdrop-filter: blur(4px);
-    }
-
-    .btn-secondary:hover {
-      background: rgba(109, 109, 110, 0.9);
     }
 
     .btn-secondary.saved {
       background: var(--red);
     }
 
-    /* 공통 섹션 */
-    .section {
-      padding: 28px 5% 40px;
-      position: relative;
-      z-index: 2;
+    /* 지금 뜨는 우리 반 에피소드 (모바일 2x2 / 데스크톱 4열) */
+    .episodes-section {
+      flex-shrink: 0;
+      padding: 10px 14px 8px;
     }
 
-    .section-header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .section-title {
-      font-size: clamp(20px, 2.8vw, 26px);
+    .ep-section-title {
+      font-size: 13px;
       font-weight: 800;
-      letter-spacing: -0.4px;
+      margin-bottom: 7px;
+      letter-spacing: -0.2px;
     }
 
-    .section-note {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    /* 에피소드 카드 그리드 */
     .episodes-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 9px;
     }
 
     .ep-card {
-      background: var(--bg-elevated);
-      border-radius: 8px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.08);
       cursor: pointer;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .ep-card:hover {
-      transform: translateY(-6px) scale(1.01);
-      border-color: rgba(255, 255, 255, 0.28);
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
     }
 
     .thumb-wrap {
       position: relative;
-      aspect-ratio: 16 / 9;
-      background:
-        radial-gradient(circle at 80% 25%, rgba(229, 9, 20, 0.35), transparent 55%),
-        linear-gradient(135deg, #2b2022 0%, #161618 100%);
+      height: clamp(62px, 10.5dvh, 96px);
+      border-radius: 6px;
       overflow: hidden;
+      background:
+        radial-gradient(circle at 75% 28%, rgba(229, 9, 20, 0.3), transparent 55%),
+        linear-gradient(135deg, #2b2324 0%, #19191b 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       display: grid;
       place-items: center;
+      margin-bottom: 4px;
     }
 
     .thumb-wrap img {
@@ -408,7 +454,7 @@
       height: 100%;
       object-fit: cover;
       opacity: 0;
-      transition: opacity 0.3s ease, transform 0.35s ease;
+      transition: opacity 0.3s ease;
       z-index: 2;
     }
 
@@ -416,93 +462,85 @@
       opacity: 1;
     }
 
-    .ep-card:hover .thumb-wrap img.loaded {
-      transform: scale(1.06);
-    }
-
     .thumb-placeholder {
       position: relative;
       z-index: 1;
-      text-align: center;
-      padding: 12px;
-      color: #d6d6d6;
-      font-size: 12px;
-      line-height: 1.45;
+      font-size: 9px;
+      color: #d0d0d0;
+      padding: 3px 6px;
       border: 1px dashed rgba(255, 255, 255, 0.28);
-      border-radius: 6px;
-      background: rgba(0, 0, 0, 0.28);
-    }
-
-    .thumb-placeholder strong {
-      display: block;
-      color: #fff;
-      font-size: 13px;
-      margin-bottom: 2px;
-    }
-
-    .ep-badge {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      z-index: 3;
-      background: rgba(0, 0, 0, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      padding: 2px 8px;
       border-radius: 4px;
-      font-size: 11px;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .ep-body {
-      padding: 14px 14px 16px;
+      background: rgba(0, 0, 0, 0.25);
     }
 
     .ep-title {
-      font-size: 15px;
+      font-size: 11px;
       font-weight: 700;
-      margin-bottom: 6px;
-      color: #fff;
+      color: #f4f4f4;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.25;
     }
 
     .ep-desc {
-      font-size: 13px;
+      font-size: 9.5px;
       color: var(--muted);
-      line-height: 1.45;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.25;
     }
 
-    /* 출연진 / 명예의 전당 */
+    /* [109 어워드] & [어록관] 탭 내부 한 화면 맞춤 */
+    .tab-inner-pad {
+      flex: 1;
+      min-height: 0;
+      padding: 6px 14px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
     .cast-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
+      grid-template-columns: 1fr;
+      gap: 10px;
     }
 
     .cast-card {
       display: grid;
-      grid-template-columns: 110px minmax(0, 1fr);
-      gap: 16px;
+      grid-template-columns: 76px minmax(0, 1fr);
+      gap: 12px;
       align-items: center;
-      padding: 16px;
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 10px;
-      background: linear-gradient(135deg, #202020 0%, #181818 100%);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 12px;
     }
 
     .cast-photo {
       position: relative;
-      width: 110px;
+      width: 76px;
       aspect-ratio: 1 / 1;
       border-radius: 8px;
       overflow: hidden;
-      background: linear-gradient(135deg, #33191b, #1d1d1f);
-      border: 1px dashed rgba(255, 255, 255, 0.28);
+      background: linear-gradient(135deg, #341a1c, #1f1f21);
+      border: 1px dashed rgba(255, 255, 255, 0.25);
       display: grid;
       place-items: center;
       text-align: center;
-      padding: 8px;
-      font-size: 11px;
+      font-size: 9px;
       color: #ccc;
+      padding: 4px;
     }
 
     .cast-photo img {
@@ -519,91 +557,78 @@
     }
 
     .cast-role {
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
       color: var(--red);
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      margin-bottom: 4px;
+      margin-bottom: 2px;
     }
 
     .cast-name {
-      font-size: 20px;
+      font-size: 15px;
       font-weight: 800;
-      margin-bottom: 6px;
+      margin-bottom: 3px;
     }
 
     .cast-quote {
-      font-size: 13px;
+      font-size: 12px;
       color: var(--muted);
     }
 
-    /* 비슷한 콘텐츠 (특징 태그) */
     .tags-wrap {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 7px;
     }
 
     .tag-pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 10px 16px;
+      padding: 6px 12px;
       border-radius: 999px;
-      background: #202020;
+      background: #202022;
       border: 1px solid rgba(255, 255, 255, 0.14);
-      font-size: 14px;
+      font-size: 11.5px;
       font-weight: 600;
-      color: #f1f1f1;
-      transition: background 0.2s, border-color 0.2s, transform 0.15s;
+      color: #f0f0f0;
     }
 
-    .tag-pill:hover {
-      background: rgba(229, 9, 20, 0.18);
-      border-color: var(--red);
-      transform: translateY(-2px);
-    }
-
-    /* 109 어워드 & 어록관 미니 카드 */
-    .extra-grid {
+    .quote-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
+      grid-template-columns: 1fr;
+      gap: 10px;
     }
 
-    .extra-card {
-      background: var(--bg-elevated);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+    .quote-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 10px;
-      padding: 20px;
+      padding: 14px;
     }
 
-    .extra-card h3 {
-      font-size: 18px;
-      margin-bottom: 8px;
-      color: #fff;
-    }
-
-    .extra-card p {
+    .quote-card h3 {
       font-size: 14px;
+      margin-bottom: 5px;
+    }
+
+    .quote-card p {
+      font-size: 12px;
       color: var(--muted);
-      line-height: 1.65;
+      line-height: 1.5;
     }
 
     /* 하단 크레딧 */
-    footer {
-      margin-top: 24px;
-      padding: 36px 5% 48px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      background: #0f0f0f;
-      color: #8c8c8c;
-      font-size: 13px;
+    .mini-credit {
+      flex-shrink: 0;
+      padding: 7px 14px 9px;
       text-align: center;
-      line-height: 1.8;
+      font-size: 10px;
+      color: #9a9a9a;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    footer strong {
-      color: #e5e5e5;
+    .mini-credit strong {
+      color: #d8d8d8;
     }
 
     /* 모달 */
@@ -611,12 +636,12 @@
       position: fixed;
       inset: 0;
       z-index: 300;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(0, 0, 0, 0.8);
       backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 16px;
     }
 
     .modal-backdrop.open {
@@ -624,44 +649,39 @@
     }
 
     .modal-box {
-      width: min(560px, 100%);
+      width: min(480px, 100%);
       background: #1a1a1a;
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 12px;
       overflow: hidden;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
-      animation: popIn 0.2s ease;
-    }
-
-    @keyframes popIn {
-      from { opacity: 0; transform: scale(0.95); }
-      to { opacity: 1; transform: scale(1); }
     }
 
     .modal-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 16px 20px;
+      padding: 13px 16px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 14px;
     }
 
     .modal-close {
       background: rgba(255, 255, 255, 0.1);
       color: #fff;
       border: none;
-      width: 32px;
-      height: 32px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
-      font-size: 18px;
+      font-size: 16px;
       cursor: pointer;
     }
 
     .modal-body {
-      padding: 20px;
-      font-size: 14px;
+      padding: 16px;
+      font-size: 13px;
       color: #e0e0e0;
-      line-height: 1.7;
+      line-height: 1.65;
     }
 
     .modal-media {
@@ -670,12 +690,12 @@
       background: #111;
       border-radius: 8px;
       overflow: hidden;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
       display: grid;
       place-items: center;
       border: 1px dashed rgba(255, 255, 255, 0.25);
       color: #bbb;
-      font-size: 12px;
+      font-size: 11px;
     }
 
     .modal-media img {
@@ -694,20 +714,21 @@
     /* 토스트 */
     .toast {
       position: fixed;
-      bottom: 24px;
+      bottom: 42px;
       left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: rgba(20, 20, 20, 0.95);
+      transform: translateX(-50%) translateY(14px);
+      background: rgba(20, 20, 20, 0.96);
       color: #fff;
       border: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 10px 18px;
+      padding: 8px 16px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s ease;
+      transition: opacity 0.2s ease, transform 0.2s ease;
       z-index: 400;
+      white-space: nowrap;
     }
 
     .toast.show {
@@ -715,240 +736,232 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* 반응형 */
-    @media (max-width: 1024px) {
-      .episodes-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* 태블릿/데스크톱에서는 4열 에피소드 */
+    @media (min-width: 720px) {
+      .topbar {
+        padding: 14px 24px 8px;
       }
-      .cast-grid,
-      .extra-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .navbar {
-        padding: 14px 16px;
-      }
-      .nav-left {
-        gap: 16px;
-      }
-      .logo {
-        font-size: 26px;
-      }
-      .nav-links {
-        gap: 14px;
+      .sub-banner {
+        padding: 2px 24px 10px;
         font-size: 13px;
       }
-      .profile-chip span {
-        display: none;
+      .hero-wrap {
+        padding: 0 24px;
       }
-      .profile-chip {
-        padding: 4px;
+      .hero-content {
+        padding: 22px 24px;
       }
-      .hero {
-        min-height: 78vh;
-        padding: 110px 18px 56px;
-      }
-      .hero-slot-badge {
-        top: 72px;
-        right: 16px;
-        font-size: 11px;
-        padding: 7px 10px;
-      }
-      .section {
-        padding: 24px 18px 34px;
+      .episodes-section {
+        padding: 14px 24px 12px;
       }
       .episodes-grid {
-        grid-template-columns: 1fr;
-      }
-      .cast-card {
-        grid-template-columns: 84px minmax(0, 1fr);
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 12px;
       }
-      .cast-photo {
-        width: 84px;
+      .thumb-wrap {
+        height: clamp(88px, 14dvh, 118px);
+      }
+      .tab-inner-pad {
+        padding: 16px 24px;
+        justify-content: flex-start;
+        gap: 20px;
+      }
+      .cast-grid,
+      .quote-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .logo {
+        font-size: 30px;
+      }
+      .nav-links {
+        font-size: 13px;
+        gap: 16px;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- 1. 상단 바 -->
-  <header class="navbar" id="navbar">
-    <div class="nav-left">
-      <a href="#home" class="logo">CLASSFLIX</a>
-      <ul class="nav-links">
-        <li><a href="#home" class="active">홈</a></li>
-        <li><a href="#episodes">시즌 1(2026)</a></li>
-        <li><a href="#awards">109 어워드</a></li>
-        <li><a href="#quotes">어록관</a></li>
-      </ul>
-    </div>
-    <div class="nav-right">
-      <div class="profile-chip">
-        <div class="profile-avatar">109</div>
-        <span>43기 스페인어과</span>
+  <div class="showcase-shell">
+    <!-- 1. 상단 바 -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <a href="#" class="brand-group" data-tab-trigger="home">
+          <span class="brand-kicker">학급 오리지널 시리즈</span>
+          <span class="logo">CLASSFLIX</span>
+        </a>
+        <ul class="nav-links">
+          <li><button type="button" class="active" data-tab-trigger="home">홈</button></li>
+          <li><button type="button" data-tab-trigger="home">시즌 1</button></li>
+          <li><button type="button" data-tab-trigger="awards">109 어워드</button></li>
+          <li><button type="button" data-tab-trigger="quotes">어록관</button></li>
+        </ul>
       </div>
-    </div>
-  </header>
-
-  <!-- 1-2. 메인 포스터 영역 -->
-  <section class="hero" id="home">
-    <img class="hero-bg-img" data-file="hero.jpg" alt="우리들의 109 메인 포스터" />
-    <div class="hero-slot-badge">
-      📸 메인 사진 자리: <strong>images/hero.jpg</strong>
-    </div>
-
-    <div class="hero-content">
-      <div class="series-kicker">
-        <span class="n-badge">C</span>
-        <span>오리지널 시리즈</span>
+      <div class="topbar-right">
+        <button class="icon-btn" type="button" aria-label="알림" id="bellBtn">🔔</button>
+        <div class="profile-avatar" title="43기 스페인어과 1학년 9반">109</div>
       </div>
+    </header>
 
-      <h1 class="hero-title">우리들의 109</h1>
-      <p class="hero-subtitle">109: ¡Ánimo a todos!</p>
+    <div class="sub-banner">2026학년도 학급문집 · 1학년 9반</div>
 
-      <div class="meta-row">
-        <span>2026</span>
-        <span class="meta-divider">|</span>
-        <span class="meta-age">15+</span>
-        <span class="meta-divider">|</span>
-        <span>시즌 1 (109부작)</span>
-        <span class="meta-divider">|</span>
-        <span class="meta-match">99% 일치</span>
-        <span class="meta-divider">|</span>
-        <span>시트콤 · 청춘 · 힐링 · 단합</span>
-      </div>
+    <!-- 탭 전환 영역 (스크롤 없음) -->
+    <div class="tab-views">
 
-      <p class="hero-copy">"할 때는 정리천재, 놀 때는 텐션 만렙 — 1년 내내 시트콤이었던 109의 기록"</p>
-      <p class="series-feature">시리즈 특징: <strong>알잘탁깔센</strong> (알아서 잘 탁균쌤처럼 깔끔하고 센스있게)</p>
+      <!-- [홈 / 시즌 1] -->
+      <div class="tab-panel active" id="tab-home">
+        <div class="hero-wrap">
+          <section class="hero-card">
+            <img class="hero-bg-img" data-file="hero.jpg" alt="우리들의 109 메인 포스터" />
+            <div class="hero-slot-badge">📸 <strong>images/hero.jpg</strong></div>
 
-      <div class="btn-row">
-        <button class="btn btn-play" id="playBtn">▶ 정주행 시작</button>
-        <button class="btn btn-secondary" id="wishBtn">+ 찜한 추억</button>
-        <button class="btn btn-secondary" id="infoBtn">ⓘ 109 상세 정보</button>
-      </div>
-    </div>
-  </section>
+            <div class="hero-content">
+              <div class="top10-row">
+                <div class="top10-badge">
+                  <small>TOP</small>
+                  <span>10</span>
+                </div>
+                <span>오늘 우리 학교 1위</span>
+              </div>
 
-  <!-- 2. 지금 뜨는 우리 반 에피소드 -->
-  <section class="section" id="episodes">
-    <div class="section-header">
-      <h2 class="section-title">지금 뜨는 우리 반 에피소드</h2>
-      <span class="section-note">카드를 누르면 크게 볼 수 있어요</span>
-    </div>
-    <div class="episodes-grid" id="episodesGrid"></div>
-  </section>
+              <h1 class="hero-title">우리들의 <span class="accent">109</span></h1>
+              <p class="hero-copy">"할 때는 정리천재, 놀 때는 텐션 만렙 — 1년 내내 시트콤이었던 109의 기록"</p>
 
-  <!-- 3. 출연진 (Cast) / 109 명예의 전당 -->
-  <section class="section" id="awards">
-    <div class="section-header">
-      <h2 class="section-title">출연진 (Cast) · 109 명예의 전당</h2>
-    </div>
-    <div class="cast-grid">
-      <div class="cast-card">
-        <div class="cast-photo">
-          <img data-file="cast-director.jpg" alt="총괄 디렉터 탁균쌤" />
-          <span>images/<br />cast-director.jpg</span>
+              <div class="meta-row">
+                <span>2026</span>
+                <span class="meta-age">15+</span>
+                <span>시즌 1 (109부작)</span>
+                <span class="meta-match">99% 일치</span>
+                <span>시트콤 · 청춘 · 단합</span>
+              </div>
+
+              <p class="series-feature">시리즈 특징: <strong>알잘탁깔센</strong> (탁균쌤처럼 깔끔하고 센스있게)</p>
+
+              <div class="btn-row">
+                <button class="btn btn-play" id="playBtn" type="button">▶ 정주행</button>
+                <button class="btn btn-secondary" id="wishBtn" type="button">+ 찜한 추억</button>
+                <button class="btn btn-secondary" id="infoBtn" type="button">ⓘ 상세 정보</button>
+              </div>
+            </div>
+          </section>
         </div>
-        <div>
-          <div class="cast-role">총괄 디렉터 · 담임선생님</div>
-          <div class="cast-name">탁균쌤 (탁귱T)</div>
-          <div class="cast-quote">"고생 많았습니다 아동들"</div>
+
+        <section class="episodes-section">
+          <h2 class="ep-section-title">지금 뜨는 우리 반 에피소드</h2>
+          <div class="episodes-grid" id="episodesGrid"></div>
+        </section>
+      </div>
+
+      <!-- [109 어워드: 출연진 + 태그] -->
+      <div class="tab-panel" id="tab-awards">
+        <div class="tab-inner-pad">
+          <div>
+            <h2 class="section-title">출연진 (Cast) · 109 명예의 전당</h2>
+            <div class="cast-grid">
+              <div class="cast-card">
+                <div class="cast-photo">
+                  <img data-file="cast-director.jpg" alt="총괄 디렉터 탁균쌤" />
+                  <span>cast-director.jpg</span>
+                </div>
+                <div>
+                  <div class="cast-role">총괄 디렉터 · 담임선생님</div>
+                  <div class="cast-name">탁균쌤 (탁귱T)</div>
+                  <div class="cast-quote">"고생 많았습니다 아동들"</div>
+                </div>
+              </div>
+
+              <div class="cast-card">
+                <div class="cast-photo">
+                  <img data-file="cast-109.jpg" alt="109 아동들" />
+                  <span>cast-109.jpg</span>
+                </div>
+                <div>
+                  <div class="cast-role">주연 · 대일외고 43기 스페인어과</div>
+                  <div class="cast-name">109 아동들</div>
+                  <div class="cast-quote">109: ¡Ánimo a todos!</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h2 class="section-title">비슷한 콘텐츠 (109 태그)</h2>
+            <div class="tags-wrap">
+              <span class="tag-pill">#우당탕탕_체육대회</span>
+              <span class="tag-pill">#긴급_시험기간</span>
+              <span class="tag-pill">#몰래_공차_야르</span>
+              <span class="tag-pill">#109_일상브이로그</span>
+              <span class="tag-pill">#영탁교_광신도들</span>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="cast-card">
-        <div class="cast-photo">
-          <img data-file="cast-109.jpg" alt="109 아동들" />
-          <span>images/<br />cast-109.jpg</span>
+      <!-- [어록관] -->
+      <div class="tab-panel" id="tab-quotes">
+        <div class="tab-inner-pad">
+          <div>
+            <h2 class="section-title">어록관 · 109 명대사</h2>
+            <div class="quote-grid">
+              <div class="quote-card">
+                <h3>💬 "고생 많았습니다 아동들"</h3>
+                <p>1년 동안 우리 반을 든든하게 이끌어준 총괄 디렉터 탁균쌤의 엔딩 크레딧 같은 한마디.</p>
+              </div>
+              <div class="quote-card">
+                <h3>💬 "이 마을에서는 탁균쌤이 이장임."</h3>
+                <p>할 때는 알잘탁깔센, 놀 때는 1년 내내 시트콤이었던 109의 레전드 오프닝 명대사.</p>
+              </div>
+            </div>
+          </div>
         </div>
-        <div>
-          <div class="cast-role">주연 · 대일외고 43기 스페인어과</div>
-          <div class="cast-name">109 아동들</div>
-          <div class="cast-quote">할 때는 정리천재, 놀 때는 텐션 만렙인 1학년 9반 전원</div>
-        </div>
       </div>
-    </div>
-  </section>
 
-  <!-- 3-2. 어록관 & 비슷한 콘텐츠 -->
-  <section class="section" id="quotes">
-    <div class="section-header">
-      <h2 class="section-title">어록관 · 109 명대사</h2>
     </div>
-    <div class="extra-grid">
-      <div class="extra-card">
-        <h3>💬 "고생 많았습니다 아동들"</h3>
-        <p>109를 든든하게 이끌어준 총괄 디렉터 탁균쌤의 한마디. 1년 동안 함께 울고 웃은 모든 순간의 엔딩 크레딧 같은 문장.</p>
-      </div>
-      <div class="extra-card">
-        <h3>💬 "이 마을에서는 탁균쌤이 이장임."</h3>
-        <p>109의 모든 서사가 시작된 레전드 오프닝 명대사. 할 때는 알잘탁깔센, 놀 때는 1년 내내 시트콤!</p>
-      </div>
-    </div>
-  </section>
 
-  <section class="section" id="tags">
-    <div class="section-header">
-      <h2 class="section-title">비슷한 콘텐츠 (109의 숨은 특징 태그)</h2>
+    <div class="mini-credit">
+      <strong>제작:</strong> 대일외고 43기 스페인어과 1학년 9반 일동 · 담임선생님(탁귱T)
     </div>
-    <div class="tags-wrap">
-      <span class="tag-pill">#우당탕탕_체육대회</span>
-      <span class="tag-pill">#긴급_시험기간</span>
-      <span class="tag-pill">#몰래_공차_야르</span>
-      <span class="tag-pill">#109_일상브이로그</span>
-      <span class="tag-pill">#영탁교_광신도들</span>
-    </div>
-  </section>
+  </div>
 
-  <!-- 하단 크레딧 -->
-  <footer>
-    <strong>제작:</strong> 대일외고 43기 스페인어과 1학년 9반 일동 · 담임선생님(탁귱T)<br />
-    © 2026 CLASSFLIX ORIGINAL — 우리들의 109 (¡Ánimo a todos!)
-  </footer>
-
-  <!-- 상세 정보 / 에피소드 모달 -->
+  <!-- 모달 -->
   <div class="modal-backdrop" id="modalBackdrop">
     <div class="modal-box">
       <div class="modal-header">
         <h3 id="modalTitle">109 상세 정보</h3>
-        <button class="modal-close" id="modalClose" aria-label="닫기">×</button>
+        <button class="modal-close" id="modalClose" type="button" aria-label="닫기">×</button>
       </div>
       <div class="modal-body" id="modalBody"></div>
     </div>
   </div>
 
-  <!-- 토스트 알림 -->
+  <!-- 토스트 -->
   <div class="toast" id="toast"></div>
 
   <script>
-    // ★ 여기 배열에서 에피소드 제목, 설명, 사진 파일명을 자유롭게 수정하거나 추가할 수 있어요!
     const EPISODES = [
       {
-        ep: "EP. 01",
+        ep: "ep.1",
         title: "안녕하세요 109입니다~ 이거 우리반임",
         desc: '"이 마을에서는 탁균쌤이 이장임."',
         file: "ep-01.jpg",
         detail: "대일외고 43기 스페인어과 1학년 9반의 첫 만남과 시트콤 같은 한 해의 시작을 담은 오프닝 에피소드."
       },
       {
-        ep: "EP. 02",
+        ep: "ep.2",
         title: "시험을 가져가",
         desc: "시험 끝났으니 놀자구나!!",
         file: "ep-02.jpg",
         detail: "긴급 시험기간이 끝나자마자 텐션 만렙으로 돌아오는 109 아동들의 해방기."
       },
       {
-        ep: "EP. 03",
+        ep: "ep.3",
         title: "109의 상하이 정복기",
         desc: "현실 탈출",
         file: "ep-03.jpg",
         detail: "교실을 벗어나 새로운 추억을 쌓은 레전드 현실 탈출 에피소드."
       },
       {
-        ep: "EP. 04",
+        ep: "ep.4",
         title: "랭페 준비기 그리고 결과",
         desc: "자아비대 기간…",
         file: "ep-04.jpg",
@@ -956,7 +969,6 @@
       }
     ];
 
-    // 확장자 자동 탐색 (.jpg -> .png -> .JPG -> .PNG)
     function loadSmartImage(imgEl, filename) {
       const baseName = filename.replace(/\.[^.]+$/, "");
       const extMatch = filename.match(/\.[^.]+$/);
@@ -979,54 +991,57 @@
       tryNext();
     }
 
-    // 에피소드 카드 렌더링
+    // 탭 전환
+    const tabBtns = document.querySelectorAll("[data-tab-trigger]");
+    const tabPanels = document.querySelectorAll(".tab-panel");
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        const target = btn.dataset.tabTrigger;
+        tabPanels.forEach((p) => p.classList.toggle("active", p.id === `tab-${target}`));
+        document.querySelectorAll(".nav-links button").forEach((b) => {
+          b.classList.toggle("active", b.dataset.tabTrigger === target);
+        });
+      });
+    });
+
+    // 에피소드 카드 생성
     const episodesGrid = document.getElementById("episodesGrid");
     EPISODES.forEach((item) => {
       const card = document.createElement("article");
       card.className = "ep-card";
       card.innerHTML = `
         <div class="thumb-wrap">
-          <span class="ep-badge">${item.ep}</span>
           <img data-file="${item.file}" alt="${item.title}" />
-          <div class="thumb-placeholder">
-            <strong>📸 사진 자리</strong>
-            images/${item.file}
-          </div>
+          <div class="thumb-placeholder">images/${item.file}</div>
         </div>
-        <div class="ep-body">
-          <h3 class="ep-title">${item.ep.replace("EP. ", "Ep.")} ${item.title}</h3>
-          <p class="ep-desc">${item.desc}</p>
-        </div>
+        <h3 class="ep-title">${item.ep} ${item.title}</h3>
+        <p class="ep-desc">${item.desc}</p>
       `;
       card.addEventListener("click", () => openEpisodeModal(item));
       episodesGrid.appendChild(card);
     });
 
-    // 모든 data-file 이미지 로드 시도
     document.querySelectorAll("img[data-file]").forEach((img) => {
       loadSmartImage(img, img.dataset.file);
     });
 
-    // 스크롤 시 상단 바 배경 어둡게
-    const navbar = document.getElementById("navbar");
-    window.addEventListener("scroll", () => {
-      navbar.classList.toggle("scrolled", window.scrollY > 36);
-    });
-
-    // 토스트 알림
+    // 토스트
     const toast = document.getElementById("toast");
     let toastTimer;
     function showToast(msg) {
       toast.textContent = msg;
       toast.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
     }
 
-    // 버튼 동작
+    document.getElementById("bellBtn").addEventListener("click", () => {
+      showToast("탁균쌤: '고생 많았습니다 아동들'");
+    });
+
     document.getElementById("playBtn").addEventListener("click", () => {
-      document.getElementById("episodes").scrollIntoView({ behavior: "smooth" });
-      showToast("시즌 1 정주행을 시작합니다! ▶");
+      openEpisodeModal(EPISODES[0]);
     });
 
     const wishBtn = document.getElementById("wishBtn");
@@ -1034,11 +1049,11 @@
     wishBtn.addEventListener("click", () => {
       isSaved = !isSaved;
       wishBtn.classList.toggle("saved", isSaved);
-      wishBtn.textContent = isSaved ? "✓ 찜한 추억 완료" : "+ 찜한 추억";
+      wishBtn.textContent = isSaved ? "✓ 찜 완료" : "+ 찜한 추억";
       showToast(isSaved ? "109의 추억을 찜 목록에 담았어요!" : "찜 목록에서 해제했어요.");
     });
 
-    // 모달 제어
+    // 모달
     const modalBackdrop = document.getElementById("modalBackdrop");
     const modalTitle = document.getElementById("modalTitle");
     const modalBody = document.getElementById("modalBody");
@@ -1056,11 +1071,11 @@
     document.getElementById("infoBtn").addEventListener("click", () => {
       modalTitle.textContent = "우리들의 109 — 상세 정보";
       modalBody.innerHTML = `
-        <p style="margin-bottom:10px;"><strong>타이틀:</strong> 우리들의 109 (109: ¡Ánimo a todos!)</p>
-        <p style="margin-bottom:10px;"><strong>장르:</strong> 시트콤 · 청춘 · 힐링 · 단합</p>
-        <p style="margin-bottom:10px;"><strong>시리즈 특징:</strong> 알잘탁깔센 (알아서 잘 탁균쌤처럼 깔끔하고 센스있게)</p>
-        <p style="margin-bottom:10px;"><strong>출연:</strong> 109 아동들, 총괄 디렉터 탁균쌤 ("고생 많았습니다 아동들")</p>
-        <p style="color:#b3b3b3;"><strong>제작:</strong> 대일외고 43기 스페인어과 1학년 9반 일동 · 담임선생님(탁귱T)</p>
+        <p style="margin-bottom:8px;"><strong>타이틀:</strong> 우리들의 109 (109: ¡Ánimo a todos!)</p>
+        <p style="margin-bottom:8px;"><strong>장르:</strong> 시트콤 · 청춘 · 힐링 · 단합</p>
+        <p style="margin-bottom:8px;"><strong>시리즈 특징:</strong> 알잘탁깔센 (알아서 잘 탁균쌤처럼 깔끔하고 센스있게)</p>
+        <p style="margin-bottom:8px;"><strong>출연:</strong> 109 아동들, 총괄 디렉터 탁균쌤 ("고생 많았습니다 아동들")</p>
+        <p style="color:#b8b8b8;"><strong>제작:</strong> 대일외고 43기 스페인어과 1학년 9반 일동 · 담임선생님(탁귱T)</p>
       `;
       modalBackdrop.classList.add("open");
     });
@@ -1070,10 +1085,10 @@
       modalBody.innerHTML = `
         <div class="modal-media">
           <img id="modalEpImg" alt="${item.title}" />
-          <span>images/${item.file} 업로드 시 이곳에 크게 표시돼요</span>
+          <span>images/${item.file} 업로드 시 이곳에 표시돼요</span>
         </div>
-        <p style="font-size:15px; font-weight:700; color:#fff; margin-bottom:6px;">${item.desc}</p>
-        <p style="color:#b3b3b3;">${item.detail}</p>
+        <p style="font-size:14px; font-weight:700; color:#fff; margin-bottom:6px;">${item.desc}</p>
+        <p style="color:#b8b8b8;">${item.detail}</p>
       `;
       loadSmartImage(document.getElementById("modalEpImg"), item.file);
       modalBackdrop.classList.add("open");
